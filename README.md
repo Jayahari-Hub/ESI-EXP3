@@ -1,6 +1,6 @@
 # Automatic-Motion-Activated-Security-using-PIR-Sensor
 ## AIM:
-             To detect motion using a PIR sensor connected to an Arduino and trigger an LED (using the built-in LED) when motion is sensed.
+To detect motion using a PIR sensor connected to an Arduino and trigger an LED (using the built-in LED) when motion is sensed.
              
 ## Hardware / Software Tools required:
 1.	 Arduino Uno R3 – 1 No
@@ -60,10 +60,44 @@ Step 7: Save Your Work
 
 
 # Code:
+```
+const int pirPin = 2;     // PIR sensor OUT pin connected to digital pin 2
+const int ledPin = 13;    // Built-in LED on digital pin 13
 
+int pirState = LOW;       // Tracks previous motion state
+int sensorValue = 0;      // Stores current sensor reading
 
+void setup() {
+  pinMode(ledPin, OUTPUT); // Set pin 13 as output
+  pinMode(pirPin, INPUT);  // Set pin 2 as input
+  Serial.begin(9600);      // Start serial monitor at 9600 baud
+
+  delay(2000);             // Brief stabilization delay for the sensor
+  Serial.println("PIR Sensor Ready");
+}
+
+void loop() {
+  sensorValue = digitalRead(pirPin); // Read PIR sensor output
+
+  if (sensorValue == HIGH) {
+    digitalWrite(ledPin, HIGH);      // Turn built-in LED ON
+    if (pirState == LOW) {
+      Serial.println("Motion detected!");
+      pirState = HIGH;
+    }
+  } else {
+    digitalWrite(ledPin, LOW);       // Turn built-in LED OFF
+    if (pirState == HIGH) {
+      Serial.println("Motion stopped!");
+      pirState = LOW;
+    }
+  }
+}
+
+```
 
 # Output:
+<img width="1381" height="1036" alt="image" src="https://github.com/user-attachments/assets/00f33a16-3500-4508-ac6b-5a05d1cc4e81" />
 
 
 
